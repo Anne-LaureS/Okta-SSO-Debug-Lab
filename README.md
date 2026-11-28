@@ -59,6 +59,7 @@ iam-debug/                Collection Bruno
 ├── auth0-demo/           Démo OIDC sur Auth0 (preuve de fonctionnement
                           hors des limites du plan gratuit Okta)
 └── environments/         demo / uat / ope — variables par environnement
+mfa-par-criticite/        Contrôle : MFA exigé selon la criticité de l'application
 ```
 
 Le détail de chaque étape, les commandes PowerShell équivalentes et les
@@ -117,6 +118,15 @@ variables → Actions`) : `OKTA_CLIENT_ID` et `OKTA_PRIVATE_KEY` (le contenu
 du fichier `private.pem` généré en local, jamais committé).
 
 <img src="docs/screenshots/10-github-actions-success.png" alt="Historique des runs GitHub Actions, tous verts" width="800">
+
+## 🛡️ MFA par criticité d'application
+
+[`mfa-par-criticite/`](mfa-par-criticite/README.md) vérifie, par l'API Okta, que chaque application
+exige l'authentification attendue par sa criticité (deux facteurs si Très élevé ou Élevé). La
+criticité vient d'[IAM-Access-Recertification](https://github.com/Anne-LaureS/IAM-Access-Recertification).
+Sur le lab : 2 applications conformes sur 3, et l'écart volontaire (CRM, Élevé, un seul facteur)
+est détecté. Le résultat alimente le
+[dashboard Access Risk](https://anne-laures.github.io/IAM-Governance-Roadmap/).
 
 ## 🔐 Secrets
 

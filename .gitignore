@@ -4,3 +4,4 @@ node_modules/
 .env
 .env.*
 **/.keys-lab/*.pem
+/mfa-par-criticite/Okta_Mfa_Compliance.csv

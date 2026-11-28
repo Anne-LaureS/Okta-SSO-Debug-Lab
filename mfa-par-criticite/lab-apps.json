@@ -1,0 +1,12 @@
+{
+  "Comment": "Applications Okta représentant des applications du lab AD, une par niveau de criticité. La criticité vient d'IAM-Access-Recertification (app-criticality.json) ; ExpectedPolicy est la politique que New-OktaLabMfaSetup.ps1 leur applique : Lab - CRM reçoit volontairement une politique à un seul facteur, pour vérifier que le contrôle la détecte.",
+  "Policies": [
+    { "Name": "Lab - MFA obligatoire", "FactorMode": "2FA", "Description": "Deux facteurs exigés pour toute connexion (applications Très élevé et Élevé)." },
+    { "Name": "Lab - Un seul facteur", "FactorMode": "1FA", "Description": "Un facteur suffit (applications Non sensible)." }
+  ],
+  "Applications": [
+    { "OktaLabel": "Lab - CoreBanking", "Application": "CoreBanking", "Url": "https://lab.example/corebanking", "ExpectedPolicy": "Lab - MFA obligatoire" },
+    { "OktaLabel": "Lab - CRM",         "Application": "CRM",         "Url": "https://lab.example/crm",         "ExpectedPolicy": "Lab - Un seul facteur" },
+    { "OktaLabel": "Lab - Marketing",   "Application": "Marketing",   "Url": "https://lab.example/marketing",   "ExpectedPolicy": "Lab - Un seul facteur" }
+  ]
+}
