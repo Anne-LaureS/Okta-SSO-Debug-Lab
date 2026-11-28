@@ -65,6 +65,14 @@ vraie application. Elle crée aussi deux politiques : `Lab - MFA obligatoire` (2
 
 CRM reçoit volontairement la politique à un facteur : le contrôle doit la signaler.
 
+Les deux politiques dans la console Okta (Sécurité > Politiques d'authentification) :
+
+<img src="../docs/screenshots/12-mfa-politiques.png" alt="Politiques Lab - MFA obligatoire (1 application) et Lab - Un seul facteur (2 applications)" width="800">
+
+L'application Lab - CRM, onglet Authentification : la politique associée n'exige qu'un facteur.
+
+<img src="../docs/screenshots/13-mfa-crm-politique.png" alt="Lab - CRM associée à la politique Lab - Un seul facteur" width="600">
+
 ## Résultat sur le lab
 
 ```
@@ -75,6 +83,8 @@ CRM reçoit volontairement la politique à un facteur : le contrôle doit la sig
   Lab - Marketing      Non sensible  exigé 1FA  obtenu 1FA          Conforme
   Conformité : 2 sur 3 (67 %)
 ```
+
+<img src="../docs/screenshots/11-mfa-controle.png" alt="Exécution de Test-OktaMfaPolicy.ps1 : CRM non conforme" width="800">
 
 Correction attendue : associer CRM à `Lab - MFA obligatoire`. L'indicateur alimente le
 [dashboard Access Risk](https://anne-laures.github.io/IAM-Governance-Roadmap/), via
