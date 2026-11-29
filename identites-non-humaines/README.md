@@ -30,6 +30,7 @@ avec les droits de son créateur.
 | `iam-debug-m2m`, application de service de la [preuve CI](../.github/workflows/oidc-demo.yml) | bien configurée (`private_key_jwt`, une clé, aucun secret client, clé de septembre) mais sans propriétaire ni déclaration au registre |
 | `iam-lab-nhi-inventaire`, jeton de l'export | droits d'un super administrateur, utilisable de partout, sans propriétaire : révoqué, remplacé par l'application de service `iam-lab-lecture` |
 
-**Relevé suivant, même jour, par l'application de service** (fichier actuel) : **0 jeton d'API**, 2 applications
-de service, `iam-debug-m2m` et `iam-lab-lecture`, toutes deux en `private_key_jwt`, une clé, aucun secret client,
-déclarées au registre avec un propriétaire.
+**Relevé suivant, même jour, par l'application de service** (fichier actuel) : **0 jeton d'API**, 3 applications
+de service, `iam-debug-m2m`, `iam-lab-lecture` et `wazuh-okta-logs` (collecteur du journal système Okta pour Wazuh,
+[Kubernetes-Kind-HA-Lab](https://github.com/Anne-LaureS/Kubernetes-Kind-HA-Lab)), toutes en `private_key_jwt`, une clé, aucun
+secret client, déclarées au registre avec un propriétaire.

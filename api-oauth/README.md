@@ -77,3 +77,10 @@ coffre et le `kid`, les scripts échouent donc jusqu'à ce que la nouvelle clé 
 L'ajouter, vérifier un appel, puis désactiver et supprimer l'ancienne : Okta accepte deux clés actives pendant
 la bascule. L'inventaire des identités non humaines signale une
 application qui garde plusieurs clés actives, ou une clé de plus d'un an.
+
+## Autres applications de service
+
+Une identité par usage : le collecteur du journal système Okta pour Wazuh a la sienne, `wazuh-okta-logs`,
+avec la seule autorisation `okta.logs.read`, et sa clé dans un Secret Kubernetes
+([Kubernetes-Kind-HA-Lab](https://github.com/Anne-LaureS/Kubernetes-Kind-HA-Lab)). Si le SIEM était compromis,
+cette clé ne permettrait que de lire le journal, pas l'inventaire des applications ni les politiques.
