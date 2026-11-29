@@ -19,12 +19,17 @@ jeton est désigné par son identifiant technique et son rôle, jamais par son n
 publique sans date de création prend la date de la dernière modification de l'application, date à laquelle
 elle était au plus tard en place (colonne `KeyDateSource`).
 
-Le jeton de lecture vient de `OKTA_API_TOKEN` ou du fichier `-TokenPath` (jamais affiché). Il agit lui
-aussi avec les droits de son créateur : créé pour l'export, il est révoqué juste après.
+L'export passe par l'application de service en lecture seule d'[`api-oauth/`](../api-oauth/README.md) (clé privée
+au coffre, jeton d'une heure). `-UseApiToken` force un jeton SSWS (`OKTA_API_TOKEN` ou `-TokenPath`), qui agit
+avec les droits de son créateur.
 
 **Relevé du 29/11/2026** ([`Okta_NHI_Inventory.csv`](Okta_NHI_Inventory.csv)) :
 
 | Identité | Constat de la revue |
 |---|---|
 | `iam-debug-m2m`, application de service de la [preuve CI](../.github/workflows/oidc-demo.yml) | bien configurée (`private_key_jwt`, une clé, aucun secret client, clé de septembre) mais sans propriétaire ni déclaration au registre |
-| `iam-lab-nhi-inventaire`, jeton de l'export | droits d'un super administrateur, utilisable de partout, sans propriétaire : révoqué après l'export |
+| `iam-lab-nhi-inventaire`, jeton de l'export | droits d'un super administrateur, utilisable de partout, sans propriétaire : révoqué, remplacé par l'application de service `iam-lab-lecture` |
+
+**Relevé suivant, même jour, par l'application de service** (fichier actuel) : **0 jeton d'API**, 2 applications
+de service, `iam-debug-m2m` et `iam-lab-lecture`, toutes deux en `private_key_jwt`, une clé, aucun secret client,
+déclarées au registre avec un propriétaire.
