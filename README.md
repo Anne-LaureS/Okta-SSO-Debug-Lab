@@ -124,8 +124,9 @@ du fichier `private.pem` généré en local, jamais committé).
 [`mfa-par-criticite/`](mfa-par-criticite/README.md) vérifie, par l'API Okta, que chaque application
 exige l'authentification attendue par sa criticité (deux facteurs si Très élevé ou Élevé). La
 criticité vient d'[IAM-Access-Recertification](https://github.com/Anne-LaureS/IAM-Access-Recertification).
-Sur le lab : 3 applications conformes sur 4, dont la connexion à midPoint, l'outil IGA du lab (OIDC,
-deux facteurs), et l'écart volontaire (CRM, Élevé, un seul facteur)
+Sur le lab : 4 applications conformes sur 5, dont la connexion à midPoint, l'outil IGA du lab (OIDC,
+deux facteurs), et au bastion d'administration (SAML, deux facteurs), et l'écart volontaire (CRM, Élevé,
+un seul facteur)
 est détecté. Le résultat alimente le
 [dashboard Access Risk](https://anne-laures.github.io/IAM-Governance-Roadmap/).
 
