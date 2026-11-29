@@ -79,7 +79,7 @@ Les 5 applications du lab dans la console Okta (Applications) :
 
 La politique à deux facteurs, appliquée à CoreBanking, à midPoint et au bastion (Sécurité > Politiques d'authentification) :
 
-<img src="../docs/screenshots/12-mfa-politiques.png" alt="Politique Lab - MFA obligatoire : 3 applications" width="800">
+<img src="../docs/screenshots/12-mfa-politiques.png" alt="Politique Lab - MFA obligatoire, onglet Applications : CoreBanking, midPoint et Bastion" width="800">
 
 L'application Lab - CRM, onglet Authentification : la politique associée n'exige qu'un facteur.
 
