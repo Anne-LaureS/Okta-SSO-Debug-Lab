@@ -35,7 +35,7 @@ OktaLab.psm1              connexion à l'API (le jeton n'est jamais affiché)
 lab-apps.json             applications du lab déclarées dans Okta et politique appliquée
 New-OktaLabMfaSetup.ps1   crée les applications et les politiques, et les associe (rejouable)
 Test-OktaMfaPolicy.ps1    contrôle : politique réelle contre la criticité
-iam-tools-criticality.json   criticité des outils d'administration des accès (midPoint), hors catalogue métier
+iam-tools-criticality.json   criticité des outils d'administration des accès (midPoint, bastion), hors catalogue métier
 sample-data/Okta_Mfa_Compliance.csv   résultat sur l'organisation du lab
 ```
 
@@ -66,19 +66,20 @@ vraie application. Elle crée aussi deux politiques : `Lab - MFA obligatoire` (2
 
 CRM reçoit volontairement la politique à un facteur : le contrôle doit la signaler.
 
-**« Lab - midPoint »** est une vraie application OIDC : la connexion à l'outil IGA du lab
-([IAM-Access-Recertification/midpoint-lab](https://github.com/Anne-LaureS/IAM-Access-Recertification/blob/main/midpoint-lab/docs/okta-sso.md)),
-sous `Lab - MFA obligatoire`. midPoint n'est pas une application métier : sa criticité vient de
-[`iam-tools-criticality.json`](iam-tools-criticality.json). Un outil qui attribue et retire les accès hérite de
-la criticité la plus haute de ce qu'il administre, soit Très élevé.
+**« Lab - midPoint »** (OIDC) et **« Lab - Bastion »** (SAML) sont de vraies applications : la connexion à
+l'outil IGA du lab ([IAM-Access-Recertification/midpoint-lab](https://github.com/Anne-LaureS/IAM-Access-Recertification/blob/main/midpoint-lab/docs/okta-sso.md))
+et au bastion d'administration ([IAM-JIT-PAM/bastion-lab](https://github.com/Anne-LaureS/IAM-JIT-PAM/tree/main/bastion-lab)),
+sous `Lab - MFA obligatoire`. Ce ne sont pas des applications métier : leur criticité vient de
+[`iam-tools-criticality.json`](iam-tools-criticality.json). Un outil qui attribue des accès ou ouvre des
+sessions d'administration hérite de la criticité la plus haute de ce qu'il administre, soit Très élevé.
 
-Les 4 applications du lab dans la console Okta (Applications) :
+Les 5 applications du lab dans la console Okta (Applications) :
 
-<img src="../docs/screenshots/14-mfa-applications.png" alt="Applications Okta Lab - CoreBanking, Lab - CRM, Lab - Marketing et Lab - midPoint" width="340">
+<img src="../docs/screenshots/14-mfa-applications.png" alt="Applications Okta Lab - Bastion, Lab - CoreBanking, Lab - CRM, Lab - Marketing et Lab - midPoint" width="340">
 
-La politique à deux facteurs, appliquée à CoreBanking et à midPoint (Sécurité > Politiques d'authentification) :
+La politique à deux facteurs, appliquée à CoreBanking, à midPoint et au bastion (Sécurité > Politiques d'authentification) :
 
-<img src="../docs/screenshots/12-mfa-politiques.png" alt="Politique Lab - MFA obligatoire : 2 applications" width="800">
+<img src="../docs/screenshots/12-mfa-politiques.png" alt="Politique Lab - MFA obligatoire : 3 applications" width="800">
 
 L'application Lab - CRM, onglet Authentification : la politique associée n'exige qu'un facteur.
 
@@ -87,16 +88,17 @@ L'application Lab - CRM, onglet Authentification : la politique associée n'exig
 ## Résultat sur le lab
 
 ```
-=== Contrôle MFA par criticité : 4 applications Okta -> Okta_Mfa_Compliance.csv ===
+=== Contrôle MFA par criticité : 5 applications Okta -> Okta_Mfa_Compliance.csv ===
+  Lab - Bastion        Très élevé    exigé 2FA  obtenu 2FA          Conforme
   Lab - CoreBanking    Très élevé    exigé 2FA  obtenu 2FA          Conforme
   Lab - CRM            Élevé         exigé 2FA  obtenu 1FA          Non conforme
       règle trop faible : Tout le monde : 1FA (politique « Lab - Un seul facteur »)
   Lab - Marketing      Non sensible  exigé 1FA  obtenu 1FA          Conforme
   Lab - midPoint       Très élevé    exigé 2FA  obtenu 2FA          Conforme
-  Conformité : 3 sur 4 (75 %)
+  Conformité : 4 sur 5 (80 %)
 ```
 
-<img src="../docs/screenshots/11-mfa-controle.png" alt="Exécution de Test-OktaMfaPolicy.ps1 : 4 applications, 3 conformes, CRM non conforme" width="800">
+<img src="../docs/screenshots/11-mfa-controle.png" alt="Exécution de Test-OktaMfaPolicy.ps1 : 5 applications, 4 conformes, CRM non conforme" width="800">
 
 Correction attendue : associer CRM à `Lab - MFA obligatoire`. L'indicateur alimente le
 [dashboard Access Risk](https://anne-laures.github.io/IAM-Governance-Roadmap/), via
