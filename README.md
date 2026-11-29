@@ -28,6 +28,44 @@ direct contre l'annuaire (toujours répandue en entreprise à côté du SSO), vo
 [AD-LDAP-Bind-Debug-Lab](https://github.com/Anne-LaureS/AD-LDAP-Bind-Debug-Lab), construit dans
 le même esprit runbook/diagnostic.
 
+## 🗺️ En un coup d'œil
+
+Le risque traité (en rouge), ce que fait le dépôt, ce qu'il apporte. Une couleur par dépôt, la même dans tout le portfolio.
+
+```mermaid
+%%{init: {"theme":"base","flowchart":{"wrappingWidth":300,"nodeSpacing":30,"rankSpacing":45},"themeVariables":{"fontSize":"17px","lineColor":"#8c959f","primaryTextColor":"#1f2328","edgeLabelBackground":"#ffffff"}}}%%
+flowchart TB
+  R["❓ Un échec SSO diagnostiqué à l'aveugle,<br/>une application sensible à un seul facteur,<br/>des jetons d'API tout-puissants"]:::risk
+  REC["🔁 IAM-Access-Recertification<br/>criticité des applications"]:::rec
+  PAM["⏱️ IAM-JIT-PAM<br/>coffre"]:::pam
+  D["🔑 Debug OIDC et SAML<br/>chaque maillon isolé,<br/>flow rejoué en CI"]:::okta
+  M["🔑 MFA par criticité<br/>politique réelle contrôlée<br/>contre la criticité"]:::okta
+  S["🔑 SSO des outils d'administration<br/>midPoint, bastion, Wazuh"]:::okta
+  A["🔑 API en moindre privilège<br/>applications de service,<br/>clé au coffre, jeton d'une heure"]:::okta
+  GOV["🧭 Dashboard<br/>conformité MFA"]:::gov
+  V["✅ La porte d'entrée est diagnostiquée,<br/>renforcée là où c'est sensible,<br/>et administrée sans super-pouvoirs"]:::value
+  R --> D
+  R --> M
+  REC --> M
+  D --> S
+  M --> GOV
+  M --> A
+  PAM --> A
+  S --> V
+  A --> V
+  classDef risk fill:#fee2e2,stroke:#dc2626,stroke-width:2px,color:#7f1d1d
+  classDef value fill:#ffffff,stroke:#1f2328,stroke-width:2px,color:#1f2328
+  classDef ad fill:#ffffff,stroke:#8c959f,stroke-dasharray:4 3,color:#1f2328
+  classDef aud fill:#ccfbf1,stroke:#0d9488,stroke-width:2px,color:#1f2328
+  classDef rec fill:#dcfce7,stroke:#16a34a,stroke-width:2px,color:#1f2328
+  classDef jml fill:#fef9c3,stroke:#ca8a04,stroke-width:2px,color:#1f2328
+  classDef pam fill:#ffedd5,stroke:#ea580c,stroke-width:2px,color:#1f2328
+  classDef okta fill:#dbeafe,stroke:#2563eb,stroke-width:2px,color:#1f2328
+  classDef bind fill:#fce7f3,stroke:#db2777,stroke-width:2px,color:#1f2328
+  classDef k8s fill:#ede9fe,stroke:#7c3aed,stroke-width:2px,color:#1f2328
+  classDef gov fill:#e2e8f0,stroke:#475569,stroke-width:2px,color:#1f2328
+```
+
 ## 🧭 Selon votre situation
 
 - **Vous débuggez un vrai incident SSO en entreprise** (tenant Okta payant,
