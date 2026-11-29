@@ -72,9 +72,13 @@ sous `Lab - MFA obligatoire`. midPoint n'est pas une application métier : sa cr
 [`iam-tools-criticality.json`](iam-tools-criticality.json). Un outil qui attribue et retire les accès hérite de
 la criticité la plus haute de ce qu'il administre, soit Très élevé.
 
-Les deux politiques dans la console Okta (Sécurité > Politiques d'authentification) :
+Les 4 applications du lab dans la console Okta (Applications) :
 
-<img src="../docs/screenshots/12-mfa-politiques.png" alt="Politiques Lab - MFA obligatoire (1 application) et Lab - Un seul facteur (2 applications)" width="800">
+<img src="../docs/screenshots/14-mfa-applications.png" alt="Applications Okta Lab - CoreBanking, Lab - CRM, Lab - Marketing et Lab - midPoint" width="340">
+
+La politique à deux facteurs, appliquée à CoreBanking et à midPoint (Sécurité > Politiques d'authentification) :
+
+<img src="../docs/screenshots/12-mfa-politiques.png" alt="Politique Lab - MFA obligatoire : 2 applications" width="800">
 
 L'application Lab - CRM, onglet Authentification : la politique associée n'exige qu'un facteur.
 
@@ -92,7 +96,7 @@ L'application Lab - CRM, onglet Authentification : la politique associée n'exig
   Conformité : 3 sur 4 (75 %)
 ```
 
-<img src="../docs/screenshots/11-mfa-controle.png" alt="Exécution de Test-OktaMfaPolicy.ps1 : CRM non conforme" width="800">
+<img src="../docs/screenshots/11-mfa-controle.png" alt="Exécution de Test-OktaMfaPolicy.ps1 : 4 applications, 3 conformes, CRM non conforme" width="800">
 
 Correction attendue : associer CRM à `Lab - MFA obligatoire`. L'indicateur alimente le
 [dashboard Access Risk](https://anne-laures.github.io/IAM-Governance-Roadmap/), via
