@@ -1,0 +1,14 @@
+{
+  "Comment": "Application de service OAuth 2.0 des scripts Okta en lecture (contrôle du MFA, inventaire des identités non humaines). Authentification private_key_jwt, clé privée au coffre d'IAM-JIT-PAM. ClientId et KeyId ne sont pas des secrets.",
+  "Application": "iam-lab-lecture",
+  "ClientId": "0oa1aehn4jb1A3DeM698",
+  "KeyId": "yM7ZB5FXHVh-GhWMPd0SdWYigWiAwXQ5k-mvB0Tj7Bc",
+  "KeySecretName": "okta-iam-lab-lecture",
+  "Scopes": [
+    "okta.apps.read",
+    "okta.policies.read",
+    "okta.apiTokens.read",
+    "okta.roles.read"
+  ],
+  "AdminRole": "Read-Only Administrator"
+}

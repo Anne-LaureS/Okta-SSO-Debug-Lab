@@ -31,7 +31,7 @@ obtenus, statut, et le nom de la règle trop faible le cas échéant.
 ## Fichiers
 
 ```
-OktaLab.psm1              connexion à l'API (le jeton n'est jamais affiché)
+OktaLab.psm1              connexion à l'API : application de service OAuth 2.0 ou jeton SSWS (jamais affiché)
 lab-apps.json             applications du lab déclarées dans Okta et politique appliquée
 New-OktaLabMfaSetup.ps1   crée les applications et les politiques, et les associe (rejouable)
 Test-OktaMfaPolicy.ps1    contrôle : politique réelle contre la criticité
@@ -41,9 +41,13 @@ sample-data/Okta_Mfa_Compliance.csv   résultat sur l'organisation du lab
 
 ## Utilisation
 
-Prérequis : une organisation Okta de test (Integrator ou Developer) et un jeton d'API
-(Security > API > Tokens). Le jeton est lu dans la variable `OKTA_API_TOKEN` ou, à défaut, dans
-`%USERPROFILE%\.okta-lab-token` : jamais dans le dépôt.
+Prérequis : une organisation Okta de test (Integrator ou Developer).
+
+- **Contrôle** : l'application de service OAuth 2.0 en lecture seule d'[`api-oauth/`](../api-oauth/README.md),
+  utilisée d'office dès que son `ClientId` est renseigné.
+- **Préparation** (création d'applications et de politiques) : un jeton d'API (Security > API > Tokens), lu dans
+  la variable `OKTA_API_TOKEN` ou, à défaut, dans `%USERPROFILE%\.okta-lab-token` : jamais dans le dépôt. Le
+  contrôle l'utilise aussi avec `-UseApiToken`.
 
 ```powershell
 # 1. Préparer l'organisation : 3 applications signets, 2 politiques
@@ -106,8 +110,8 @@ Correction attendue : associer CRM à `Lab - MFA obligatoire`. L'indicateur alim
 
 ## Sécurité
 
-- Le jeton d'API n'apparaît ni dans les scripts, ni dans les sorties, ni dans les messages
-  d'erreur.
-- Pour le contrôle seul, un jeton créé par un administrateur en lecture seule suffit. La
-  préparation demande un administrateur capable de créer des applications et des politiques.
-- Révoquer le jeton à la fin des tests (Security > API > Tokens).
+- Ni jeton, ni clé n'apparaissent dans les scripts, les sorties ou les messages d'erreur.
+- Le contrôle passe par l'application de service en lecture seule : sa clé privée est au coffre, son jeton
+  d'accès dure une heure. Le 29/11/2026, il donne le même résultat que le relevé publié, fait avec un jeton SSWS.
+- La préparation demande un administrateur capable de créer des applications et des politiques : jeton SSWS
+  créé pour l'occasion, révoqué à la fin (Security > API > Tokens).

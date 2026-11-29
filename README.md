@@ -6,6 +6,8 @@
 ![OIDC](https://img.shields.io/badge/OIDC-JWT%2FJWKS-000000?style=for-the-badge)
 ![SAML 2.0](https://img.shields.io/badge/SAML-2.0-E44D26?style=for-the-badge)
 ![Bruno](https://img.shields.io/badge/Bruno-CLI-F5A623?style=for-the-badge)
+![PowerShell](https://img.shields.io/badge/PowerShell-5391FE?style=for-the-badge&logo=powershell&logoColor=white)
+[![Tests](https://img.shields.io/github/actions/workflow/status/Anne-LaureS/Okta-SSO-Debug-Lab/tests.yml?branch=main&style=for-the-badge&label=Tests%205.1%20%C2%B7%207&logo=githubactions&logoColor=white)](https://github.com/Anne-LaureS/Okta-SSO-Debug-Lab/actions/workflows/tests.yml)
 ![GitHub Actions](https://img.shields.io/badge/GitHub_Actions-2088FF?style=for-the-badge&logo=githubactions&logoColor=white)
 [![Licence MIT](https://img.shields.io/badge/Licence-MIT-0d1117?style=for-the-badge)](LICENSE)
 
@@ -61,6 +63,7 @@ iam-debug/                Collection Bruno
 └── environments/         demo / uat / ope — variables par environnement
 mfa-par-criticite/        Contrôle : MFA exigé selon la criticité de l'application
 identites-non-humaines/   Inventaire des jetons d'API et applications de service
+api-oauth/                Application de service OAuth 2.0 des scripts en lecture
 ```
 
 Le détail de chaque étape, les commandes PowerShell équivalentes et les
@@ -139,6 +142,14 @@ de service OIDC (métadonnées seulement, aucun secret) pour la
 d'IAM-Access-Recertification. Sur le lab, elle fait ressortir que l'application de service de la preuve CI,
 bien configurée (clé privée, pas de secret client), n'a pourtant ni propriétaire ni déclaration, et qu'un
 jeton d'API Okta agit avec les droits de super administrateur de la personne qui l'a créé.
+
+## 🔑 API Okta sans jeton de super administrateur
+
+Les scripts en lecture passent par [`api-oauth/`](api-oauth/README.md) : une application de service OAuth 2.0
+(`client_credentials`, `private_key_jwt`) limitée à 4 autorisations en lecture et au rôle Read-Only Administrator,
+dont la clé privée est chiffrée dans le coffre d'[IAM-JIT-PAM](https://github.com/Anne-LaureS/IAM-JIT-PAM). Jeton
+d'accès d'une heure, chaque usage de la clé consigné. Vérifié sur le lab : même résultat du contrôle MFA qu'avec
+le jeton SSWS, lecture des utilisateurs et écriture refusées (403). Le jeton SSWS est révoqué.
 
 ## 🔐 Secrets
 

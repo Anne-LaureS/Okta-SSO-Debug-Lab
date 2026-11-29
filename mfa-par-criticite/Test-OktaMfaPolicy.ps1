@@ -21,6 +21,10 @@
 .PARAMETER OktaDomain
     Domaine de l'organisation Okta (ex: integrator-1234567.okta.com).
 
+.PARAMETER UseApiToken
+    Force le jeton d'API SSWS même si l'application de service OAuth 2.0 est configurée
+    (api-oauth/okta-service-app.json, voie par défaut : lecture seule, clé au coffre).
+
 .PARAMETER TokenPath
     Fichier contenant un jeton d'API Okta en lecture (à défaut de OKTA_API_TOKEN). Jamais affiché.
 
@@ -46,6 +50,7 @@ param(
     [Parameter(Mandatory)]
     [string]$OktaDomain,
     [string]$TokenPath = (Join-Path $env:USERPROFILE '.okta-lab-token'),
+    [switch]$UseApiToken,
     [string]$AppCriticalityJson,
     [string]$ToolsCriticalityJson,
     [string]$LabelPrefix = 'Lab - ',
@@ -56,7 +61,14 @@ $ErrorActionPreference = 'Stop'
 if (-not $AppCriticalityJson) { $AppCriticalityJson = Join-Path $PSScriptRoot '..\..\IAM-Access-Recertification\app-criticality.json' }
 if (-not (Test-Path $AppCriticalityJson)) { Write-Host "Criticité introuvable : $AppCriticalityJson" -ForegroundColor Red; exit 1 }
 Import-Module (Join-Path $PSScriptRoot 'OktaLab.psm1') -Force
-$h = Get-OktaHeaders -TokenPath $TokenPath
+# Application de service OAuth 2.0 (lecture seule, clé au coffre) si elle est configurée ; sinon, ou avec
+# -UseApiToken, jeton d'API SSWS.
+$serviceApp = Join-Path $PSScriptRoot '..\api-oauth\okta-service-app.json'
+if (-not $UseApiToken -and (Test-Path $serviceApp) -and (Get-Content $serviceApp -Raw -Encoding UTF8 | ConvertFrom-Json).ClientId) {
+    $h = Get-OktaHeaders -OktaDomain $OktaDomain -ConfigJson $serviceApp -PamPath (Join-Path $PSScriptRoot '..\..\IAM-JIT-PAM') -Reason 'Contrôle du MFA par criticité (lecture des applications et politiques)'
+} else {
+    $h = Get-OktaHeaders -TokenPath $TokenPath
+}
 $api = "https://$OktaDomain/api/v1"
 $csvEncoding = if ($PSVersionTable.PSVersion.Major -ge 6) { 'utf8BOM' } else { 'UTF8' }
 
