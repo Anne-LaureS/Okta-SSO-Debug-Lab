@@ -35,7 +35,6 @@ OktaLab.psm1              connexion à l'API : application de service OAuth 2.0 
 lab-apps.json             applications du lab déclarées dans Okta et politique appliquée
 New-OktaLabMfaSetup.ps1   crée les applications et les politiques, et les associe (rejouable)
 Test-OktaMfaPolicy.ps1    contrôle : politique réelle contre la criticité
-iam-tools-criticality.json   criticité des outils d'administration des accès (midPoint, bastion), hors catalogue métier
 sample-data/Okta_Mfa_Compliance.csv   résultat sur l'organisation du lab
 ```
 
@@ -73,9 +72,11 @@ CRM reçoit volontairement la politique à un facteur : le contrôle doit la sig
 **« Lab - midPoint »** (OIDC) et **« Lab - Bastion »** (SAML) sont de vraies applications : la connexion à
 l'outil IGA du lab ([IAM-Access-Recertification/midpoint-lab](https://github.com/Anne-LaureS/IAM-Access-Recertification/blob/main/midpoint-lab/docs/okta-sso.md))
 et au bastion d'administration ([IAM-JIT-PAM/bastion-lab](https://github.com/Anne-LaureS/IAM-JIT-PAM/tree/main/bastion-lab)),
-sous `Lab - MFA obligatoire`. Ce ne sont pas des applications métier : leur criticité vient de
-[`iam-tools-criticality.json`](iam-tools-criticality.json). Un outil qui attribue des accès ou ouvre des
-sessions d'administration hérite de la criticité la plus haute de ce qu'il administre, soit Très élevé.
+sous `Lab - MFA obligatoire`. Ce ne sont pas des applications métier : ce sont des outils d'administration des accès,
+déclarés dans la [CMDB du lab](https://github.com/Anne-LaureS/IAM-Access-Recertification/tree/main/cmdb-lab) avec leur
+propriétaire et ce qu'ils administrent. Leur criticité est calculée avec celle des applications, dans
+`app-criticality.json` (`AdminTools`) : un outil qui attribue des accès ou ouvre des sessions d'administration
+hérite de la criticité la plus haute de ce qu'il administre, soit Très élevé.
 
 Les 5 applications du lab dans la console Okta (Applications) :
 
