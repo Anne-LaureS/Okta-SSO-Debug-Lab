@@ -60,6 +60,7 @@ iam-debug/                Collection Bruno
                           hors des limites du plan gratuit Okta)
 └── environments/         demo / uat / ope — variables par environnement
 mfa-par-criticite/        Contrôle : MFA exigé selon la criticité de l'application
+identites-non-humaines/   Inventaire des jetons d'API et applications de service
 ```
 
 Le détail de chaque étape, les commandes PowerShell équivalentes et les
@@ -129,6 +130,15 @@ deux facteurs), et au bastion d'administration (SAML, deux facteurs), et l'écar
 un seul facteur)
 est détecté. Le résultat alimente le
 [dashboard Access Risk](https://anne-laures.github.io/IAM-Governance-Roadmap/).
+
+## 🤖 Identités non humaines
+
+[`identites-non-humaines/`](identites-non-humaines/README.md) inventorie les jetons d'API et les applications
+de service OIDC (métadonnées seulement, aucun secret) pour la
+[revue des identités non humaines](https://github.com/Anne-LaureS/IAM-Access-Recertification#-identités-non-humaines)
+d'IAM-Access-Recertification. Sur le lab, elle fait ressortir que l'application de service de la preuve CI,
+bien configurée (clé privée, pas de secret client), n'a pourtant ni propriétaire ni déclaration, et qu'un
+jeton d'API Okta agit avec les droits de super administrateur de la personne qui l'a créé.
 
 ## 🔐 Secrets
 
