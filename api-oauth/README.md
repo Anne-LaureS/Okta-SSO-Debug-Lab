@@ -1,4 +1,4 @@
-# Accès à l'API Okta par une application de service OAuth 2.0
+# 🔑 Accès à l'API Okta par une application de service OAuth 2.0
 
 Les scripts en lecture du lab ([contrôle du MFA](../mfa-par-criticite/README.md),
 [inventaire des identités non humaines](../identites-non-humaines/README.md)) n'utilisent plus de jeton
@@ -16,7 +16,7 @@ Il est remplacé par l'application de service `iam-lab-lecture` :
 | Traçabilité | aucune côté lab | chaque usage de la clé est un retrait motivé, consigné dans `Vault_Checkout_Ledger.csv` |
 | Propriétaire | aucun | Lucas Baron, déclaré au registre des comptes techniques |
 
-## Fonctionnement
+## ⚙️ Fonctionnement
 
 ```
 script ──retrait motivé──> coffre IAM-JIT-PAM (clé privée)
@@ -37,7 +37,7 @@ privée n'existe en clair qu'en mémoire, le temps de signer, puis elle est effa
 | [`New-OktaServiceKey.ps1`](New-OktaServiceKey.ps1) | crée la paire de clés : clé privée au coffre, clé publique dans `<application>.jwk.json` |
 | [`iam-lab-lecture.jwk.json`](iam-lab-lecture.jwk.json) | clé publique déclarée dans Okta (publiable) |
 
-## Mise en place
+## 🛠️ Mise en place
 
 1. **Clé** : `.\New-OktaServiceKey.ps1`. Le script affiche la clé publique (JWK, avec son `kid`).
 2. **Application** dans la console d'administration Okta : Applications > Create App Integration > API Services,
@@ -59,7 +59,7 @@ privée n'existe en clair qu'en mémoire, le temps de signer, puis elle est effa
 Les scripts passent alors d'eux-mêmes par l'application de service. `-UseApiToken` force l'ancien jeton,
 nécessaire seulement aux scripts qui écrivent (`New-OktaLabMfaSetup.ps1`).
 
-## Moindre privilège vérifié
+## ✅ Moindre privilège vérifié
 
 Sur le lab, le 29/11/2026, avec un jeton d'accès de l'application :
 
@@ -70,7 +70,7 @@ Sur le lab, le 29/11/2026, avec un jeton d'accès de l'application :
 | `GET /api/v1/users` (autorisation non accordée) | **403** refusé |
 | Écriture sur une application | **403** refusé |
 
-## Rotation de la clé
+## 🔄 Rotation de la clé
 
 Ajouter d'abord, si besoin, la nouvelle clé publique : relancer `New-OktaServiceKey.ps1` remplace la clé au
 coffre et le `kid`, les scripts échouent donc jusqu'à ce que la nouvelle clé publique soit ajoutée dans Okta.
@@ -78,7 +78,7 @@ L'ajouter, vérifier un appel, puis désactiver et supprimer l'ancienne : Okta a
 la bascule. L'inventaire des identités non humaines signale une
 application qui garde plusieurs clés actives, ou une clé de plus d'un an.
 
-## Autres applications de service
+## 🤖 Autres applications de service
 
 Une identité par usage : le collecteur du journal système Okta pour Wazuh a la sienne, `wazuh-okta-logs`,
 avec la seule autorisation `okta.logs.read`, et sa clé dans un Secret Kubernetes

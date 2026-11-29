@@ -1,4 +1,4 @@
-# MFA par criticité d'application (Okta)
+# 🛡️ MFA par criticité d'application (Okta)
 
 Contrôle que chaque application fédérée dans Okta exige le niveau d'authentification attendu
 par sa criticité. La criticité ne se déclare pas ici : elle vient de
@@ -16,7 +16,7 @@ données sensibles, rôles d'administration, règle SoD validée).
 Le contrôle lit l'état réel de l'organisation Okta par l'API. Il ne le déduit pas d'un fichier de
 configuration.
 
-## Principe
+## 🧭 Principe
 
 Pour chaque application Okta dont le libellé commence par `Lab - ` :
 
@@ -28,7 +28,7 @@ Pour chaque application Okta dont le libellé commence par `Lab - ` :
 Le résultat donne, pour chaque application : criticité, facteurs exigés, politique, facteurs
 obtenus, statut, et le nom de la règle trop faible le cas échéant.
 
-## Fichiers
+## 📁 Fichiers
 
 ```
 OktaLab.psm1              connexion à l'API : application de service OAuth 2.0 ou jeton SSWS (jamais affiché)
@@ -38,7 +38,7 @@ Test-OktaMfaPolicy.ps1    contrôle : politique réelle contre la criticité
 sample-data/Okta_Mfa_Compliance.csv   résultat sur l'organisation du lab
 ```
 
-## Utilisation
+## ▶️ Utilisation
 
 Prérequis : une organisation Okta de test (Integrator ou Developer).
 
@@ -90,7 +90,7 @@ L'application Lab - CRM, onglet Authentification : la politique associée n'exig
 
 <img src="../docs/screenshots/13-mfa-crm-politique.png" alt="Lab - CRM associée à la politique Lab - Un seul facteur" width="600">
 
-## Résultat sur le lab
+## 📊 Résultat sur le lab
 
 ```
 === Contrôle MFA par criticité : 5 applications Okta -> Okta_Mfa_Compliance.csv ===
@@ -109,7 +109,7 @@ Correction attendue : associer CRM à `Lab - MFA obligatoire`. L'indicateur alim
 [dashboard Access Risk](https://anne-laures.github.io/IAM-Governance-Roadmap/), via
 `Get-RiskMetrics.ps1` (IAM-Governance-Roadmap).
 
-## Sécurité
+## 🔐 Sécurité
 
 - Ni jeton, ni clé n'apparaissent dans les scripts, les sorties ou les messages d'erreur.
 - Le contrôle passe par l'application de service en lecture seule : sa clé privée est au coffre, son jeton

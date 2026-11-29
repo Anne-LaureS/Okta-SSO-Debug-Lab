@@ -1,4 +1,4 @@
-# Identités non humaines d'Okta
+# 🤖 Identités non humaines d'Okta
 
 Jetons d'API et applications de service : des identités qu'aucun départ RH ne fait disparaître.
 [`Export-OktaNonHumanInventory.ps1`](Export-OktaNonHumanInventory.ps1) en dresse l'inventaire, lu par la
