@@ -27,6 +27,10 @@
 .PARAMETER AppCriticalityJson
     Criticité des applications (..\..\IAM-Access-Recertification\app-criticality.json par défaut).
 
+.PARAMETER ToolsCriticalityJson
+    Criticité des outils d'administration des accès, hors catalogue métier (midPoint…) :
+    iam-tools-criticality.json par défaut. Ignoré s'il est absent.
+
 .PARAMETER LabelPrefix
     Préfixe des applications Okta à contrôler (« Lab - » par défaut).
 
@@ -43,6 +47,7 @@ param(
     [string]$OktaDomain,
     [string]$TokenPath = (Join-Path $env:USERPROFILE '.okta-lab-token'),
     [string]$AppCriticalityJson,
+    [string]$ToolsCriticalityJson,
     [string]$LabelPrefix = 'Lab - ',
     [string]$OutputCsv = 'Okta_Mfa_Compliance.csv'
 )
@@ -57,6 +62,10 @@ $csvEncoding = if ($PSVersionTable.PSVersion.Major -ge 6) { 'utf8BOM' } else { '
 
 $criticality = @{}
 foreach ($a in (Get-Content $AppCriticalityJson -Raw -Encoding UTF8 | ConvertFrom-Json).Applications) { $criticality[$a.Application] = $a.Criticality }
+if (-not $ToolsCriticalityJson) { $ToolsCriticalityJson = Join-Path $PSScriptRoot 'iam-tools-criticality.json' }
+if (Test-Path $ToolsCriticalityJson) {
+    foreach ($a in (Get-Content $ToolsCriticalityJson -Raw -Encoding UTF8 | ConvertFrom-Json).Applications) { $criticality[$a.Application] = $a.Criticality }
+}
 $strength = @{ '1FA' = 1; '2FA' = 2 }
 
 $apps = @(Invoke-Okta $h "$api/apps?limit=200" | Where-Object { $_.label.StartsWith($LabelPrefix) -and $_.status -eq 'ACTIVE' })

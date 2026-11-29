@@ -2,3 +2,4 @@
 "Lab - CoreBanking","CoreBanking","Très élevé","2FA","Lab - MFA obligatoire","2FA","Conforme",""
 "Lab - CRM","CRM","Élevé","2FA","Lab - Un seul facteur","1FA","Non conforme","Tout le monde : 1FA"
 "Lab - Marketing","Marketing","Non sensible","1FA","Lab - Un seul facteur","1FA","Conforme",""
+"Lab - midPoint","midPoint","Très élevé","2FA","Lab - MFA obligatoire","2FA","Conforme",""

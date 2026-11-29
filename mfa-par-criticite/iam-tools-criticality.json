@@ -1,0 +1,6 @@
+{
+  "Comment": "Criticité des outils d'administration des accès, qui ne font pas partie du catalogue des applications métier (CMDB). Règle : un outil qui crée, modifie ou retire des accès hérite de la criticité la plus haute des applications qu'il administre. Lu par Test-OktaMfaPolicy.ps1 en complément d'app-criticality.json.",
+  "Applications": [
+    { "Application": "midPoint", "Criticality": "Très élevé", "Reason": "Outil IGA : attribue et retire les rôles, y compris ceux des applications Très élevé (Paiements-SEPA, CoreBanking…), et écrit dans l'Active Directory." }
+  ]
+}
