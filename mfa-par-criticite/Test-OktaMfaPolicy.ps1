@@ -6,7 +6,8 @@
 .DESCRIPTION
     Pour chaque application Okta dont le libellé commence par « Lab - », le contrôle :
       1. retrouve l'application du lab correspondante (« Lab - CRM » -> CRM) et sa criticité
-         dans app-criticality.json (IAM-Access-Recertification) ;
+         dans app-criticality.json (IAM-Access-Recertification) : applications du catalogue et
+         outils d'administration des accès (midPoint, bastion…), tous deux issus de la CMDB ;
       2. lit la politique d'authentification associée à l'application et ses règles actives ;
       3. retient le niveau le plus faible accordé par une règle qui autorise l'accès : si une
          seule règle laisse passer avec un facteur, l'application est accessible avec un facteur.
@@ -32,8 +33,9 @@
     Criticité des applications (..\..\IAM-Access-Recertification\app-criticality.json par défaut).
 
 .PARAMETER ToolsCriticalityJson
-    Criticité des outils d'administration des accès, hors catalogue métier (midPoint…) :
-    iam-tools-criticality.json par défaut. Ignoré s'il est absent.
+    Fichier de criticité supplémentaire (même format : Applications[] avec Application et
+    Criticality), lu après app-criticality.json. Facultatif : les outils d'administration des accès
+    sont déjà dans app-criticality.json (AdminTools).
 
 .PARAMETER LabelPrefix
     Préfixe des applications Okta à contrôler (« Lab - » par défaut).
@@ -73,9 +75,10 @@ $api = "https://$OktaDomain/api/v1"
 $csvEncoding = if ($PSVersionTable.PSVersion.Major -ge 6) { 'utf8BOM' } else { 'UTF8' }
 
 $criticality = @{}
-foreach ($a in (Get-Content $AppCriticalityJson -Raw -Encoding UTF8 | ConvertFrom-Json).Applications) { $criticality[$a.Application] = $a.Criticality }
-if (-not $ToolsCriticalityJson) { $ToolsCriticalityJson = Join-Path $PSScriptRoot 'iam-tools-criticality.json' }
-if (Test-Path $ToolsCriticalityJson) {
+$critDoc = Get-Content $AppCriticalityJson -Raw -Encoding UTF8 | ConvertFrom-Json
+# Applications du catalogue et outils d'administration des accès (CMDB, Update-AppCriticality.ps1).
+foreach ($a in @($critDoc.Applications) + @($critDoc.AdminTools)) { if ($a) { $criticality[$a.Application] = $a.Criticality } }
+if ($ToolsCriticalityJson -and (Test-Path $ToolsCriticalityJson)) {
     foreach ($a in (Get-Content $ToolsCriticalityJson -Raw -Encoding UTF8 | ConvertFrom-Json).Applications) { $criticality[$a.Application] = $a.Criticality }
 }
 $strength = @{ '1FA' = 1; '2FA' = 2 }
