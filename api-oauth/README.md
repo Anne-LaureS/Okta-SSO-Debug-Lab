@@ -52,6 +52,10 @@ privée n'existe en clair qu'en mémoire, le temps de signer, puis elle est effa
 5. Reporter l'ID client dans `okta-service-app.json` (`ClientId`).
 6. **Révoquer le jeton SSWS** (Security > API > Tokens).
 
+`iam-lab-lecture` parmi les applications du lab, dans la console Okta :
+
+<img src="../docs/screenshots/15-api-oauth-application.png" alt="Console Okta, Applications : iam-lab-lecture avec son ID client, à côté des applications du lab" width="314">
+
 Les scripts passent alors d'eux-mêmes par l'application de service. `-UseApiToken` force l'ancien jeton,
 nécessaire seulement aux scripts qui écrivent (`New-OktaLabMfaSetup.ps1`).
 
