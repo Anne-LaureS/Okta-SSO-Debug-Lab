@@ -84,3 +84,8 @@ Une identité par usage : le collecteur du journal système Okta pour Wazuh a la
 avec la seule autorisation `okta.logs.read`, et sa clé dans un Secret Kubernetes
 ([Kubernetes-Kind-HA-Lab](https://github.com/Anne-LaureS/Kubernetes-Kind-HA-Lab)). Si le SIEM était compromis,
 cette clé ne permettrait que de lire le journal, pas l'inventaire des applications ni les politiques.
+
+La synchronisation des arrivées, mobilités et départs ([IAM-JML-Lifecycle](https://github.com/Anne-LaureS/IAM-JML-Lifecycle))
+a aussi la sienne, `iam-jml-provisioning`, la seule à écrire : utilisateurs et groupes seulement, avec un rôle
+d'administration personnalisé limité aux groupes des départements. Elle ne peut ni supprimer un utilisateur, ni
+réinitialiser un mot de passe ou un facteur MFA. Plus aucun script du portfolio n'utilise de jeton d'API SSWS.
