@@ -1,8 +1,8 @@
-# Procédure de débug SSO (OIDC / SAML)
+# 🩺 Procédure de débug SSO (OIDC / SAML)
 
 Document à suivre pas à pas quand un utilisateur ne peut pas se connecter via SSO. Toutes les commandes sont en PowerShell (`pwsh`).
 
-## Prérequis (à faire une fois)
+## 📌 Prérequis (à faire une fois)
 
 - [ ] `pwsh` installé
 - [ ] Extension navigateur **SAML-tracer** installée (Firefox ou Chrome)
@@ -12,7 +12,7 @@ Document à suivre pas à pas quand un utilisateur ne peut pas se connecter via 
   ne remplace le `client_secret` que sur un tenant gratuit Integrator
   Free — voir Étape 1.2
 
-## Étape 0 — Identifier le protocole en cause
+## 🔍 Étape 0 — Identifier le protocole en cause
 
 Regardez l'URL au moment où la connexion échoue :
 
@@ -24,7 +24,7 @@ Regardez l'URL au moment où la connexion échoue :
 
 ---
 
-## Notre IdP : Okta
+## 🔐 Notre IdP : Okta
 
 - `issuer` = `https://votre-org.okta.com/oauth2/default` (serveur d'autorisation par défaut) ou `https://votre-org.okta.com/oauth2/{authServerId}` pour un serveur custom
 - Token endpoint = `{issuer}/v1/token`
@@ -34,7 +34,7 @@ Regardez l'URL au moment où la connexion échoue :
 
 Toutes les commandes et la collection Bruno (`iam-debug/`) ci-dessous suivent ces conventions.
 
-## Démonstration : preuve de fonctionnement
+## ✅ Démonstration : preuve de fonctionnement
 
 Cette procédure et la collection Bruno sont conçues pour Okta. Pour prouver que la méthode fonctionne de bout en bout sans dépendre du réseau ou des identifiants de l'entreprise, un environnement de démonstration a été mis en place à part, dans `iam-debug/auth0-demo/`.
 
@@ -42,9 +42,9 @@ Il tourne sur **Auth0** (et non Okta) : sur le plan gratuit "Integrator Free" d'
 
 Cette démo reste isolée du reste de la collection : `auth0-demo/get-token.bru` et `auth0-demo/decode-token.bru`, avec son propre environnement `auth0-demo`. Elle illustre la méthode (obtenir un token, décoder son contenu), pas la procédure Okta elle-même, qui reste la référence pour un débug réel en entreprise.
 
-## Partie 1 — Procédure OIDC
+## 1️⃣ Partie 1 — Procédure OIDC
 
-### Étape 1.1 — Le discovery répond-il ?
+### 📡 Étape 1.1 — Le discovery répond-il ?
 
 ```powershell
 Invoke-RestMethod https://votre-org.okta.com/oauth2/default/.well-known/openid-configuration |
@@ -54,7 +54,7 @@ Invoke-RestMethod https://votre-org.okta.com/oauth2/default/.well-known/openid-c
 - **Ça échoue (timeout, 404, 500)** → l'IdP est injoignable ou l'URL de config est fausse. **Stop, remontez côté infra/IdP**, inutile d'aller plus loin.
 - **Ça répond** → notez la valeur `issuer` et passez à 1.2.
 
-### Étape 1.2 — Un token peut-il être obtenu en direct ?
+### 🎟 Étape 1.2 — Un token peut-il être obtenu en direct ?
 
 La méthode dépend du plan Okta de l'organisation.
 
@@ -96,7 +96,7 @@ Setup complet (génération de la clé, configuration de l'app) dans
 `setup-okta.md`. Une fois un token obtenu par l'une ou l'autre méthode,
 passez à 1.3.
 
-### Étape 1.3 — Le contenu du token est-il correct ?
+### 🔬 Étape 1.3 — Le contenu du token est-il correct ?
 
 ```powershell
 function Decode-JwtPart($Token, $Part) {
@@ -111,7 +111,7 @@ Decode-JwtPart $env:ACCESS_TOKEN 1   # payload
 - **`exp` déjà dépassé ou `nbf` dans le futur** → suspectez un décalage d'horloge. Passez à 1.5.
 - **Tout est cohérent** → passez à 1.4.
 
-### Étape 1.4 — La clé de signature est-elle bien publiée ?
+### 🔑 Étape 1.4 — La clé de signature est-elle bien publiée ?
 
 ```powershell
 (Invoke-RestMethod https://votre-org.okta.com/oauth2/default/v1/keys).keys |
@@ -124,7 +124,7 @@ Decode-JwtPart $env:ACCESS_TOKEN 0
 - **Le `kid` du token n'apparaît pas dans le JWKS** → l'IdP a fait tourner ses clés et le cache côté application (ou côté SP) est périmé. **Forcez un rafraîchissement du cache JWKS côté app.**
 - **Le `kid` correspond** → le token est valide de bout en bout. Si l'appli échoue quand même, passez à 1.6.
 
-### Étape 1.5 — Vérifier l'horloge
+### 🕒 Étape 1.5 — Vérifier l'horloge
 
 ```powershell
 Get-Date -AsUTC
@@ -132,7 +132,7 @@ Get-Date -AsUTC
 
 Comparez avec l'heure UTC du serveur IdP. Un écart de plus de quelques minutes casse la validation `exp`/`nbf`. **Resynchronisez le NTP** sur la machine en tort.
 
-### Étape 1.6 — Le token est bon mais l'appli échoue quand même
+### 🧩 Étape 1.6 — Le token est bon mais l'appli échoue quand même
 
 À ce stade, le problème n'est plus le protocole mais l'intégration :
 - Comparez le `redirect_uri` **exact** enregistré côté IdP et celui envoyé par l'app (slash final, http/https, port).
@@ -140,16 +140,16 @@ Comparez avec l'heure UTC du serveur IdP. Un écart de plus de quelques minutes 
 
 ---
 
-## Partie 2 — Procédure SAML
+## 2️⃣ Partie 2 — Procédure SAML
 
-### Étape 2.1 — Capturer l'échange
+### 🎥 Étape 2.1 — Capturer l'échange
 
 Ouvrez **SAML-tracer**, relancez la connexion, gardez la fenêtre ouverte pendant tout le flux.
 
 - **Rien n'est capturé** → ce n'est probablement pas du SAML, revenez à l'Étape 0.
 - **Une requête `SAMLRequest` ou une réponse `SAMLResponse` apparaît** → copiez sa valeur, passez à 2.2.
 
-### Étape 2.2 — Décoder ce qui a été capturé
+### 🔓 Étape 2.2 — Décoder ce qui a été capturé
 
 **Si c'est une `SAMLRequest`** (binding Redirect, dans l'URL) :
 
@@ -174,7 +174,7 @@ $sw.ToString()
 
 Passez à 2.3 avec le XML en clair sous les yeux.
 
-### Étape 2.3 — Vérifier les champs de l'assertion
+### 🔍 Étape 2.3 — Vérifier les champs de l'assertion
 
 Dans le XML décodé, cherchez :
 
@@ -184,7 +184,7 @@ Dans le XML décodé, cherchez :
 
 Tout est correct → passez à 2.4.
 
-### Étape 2.4 — Vérifier la signature
+### 🔏 Étape 2.4 — Vérifier la signature
 
 ```powershell
 $cert = [Security.Cryptography.X509Certificates.X509Certificate2]::new("okta-cert.pem")
@@ -197,17 +197,17 @@ Le certificat Okta se télécharge depuis la console d'admin : **Applications �
 - **Le certificat correspond mais est expiré** (`NotAfter` dépassé) → il faut le renouveler des deux côtés.
 - **Tout correspond** → l'assertion est valide. Si la connexion échoue quand même, passez à 2.5.
 
-### Étape 2.5 — Tout est valide mais boucle de connexion
+### 🔁 Étape 2.5 — Tout est valide mais boucle de connexion
 
 Le SSO aboutit côté IdP mais l'utilisateur repart en boucle : suspectez un **cookie de session bloqué** (attribut `SameSite`, domaine du cookie, ou blocage tiers du navigateur). Vérifiez les attributs du cookie de session dans les devtools réseau du navigateur.
 
 ---
 
-## Partie 3 — Utiliser la collection Bruno
+## 3️⃣ Partie 3 — Utiliser la collection Bruno
 
 La collection existe déjà dans `iam-debug/` (dossiers `oidc/`, `saml/`, `environments/`) — pas besoin de la recréer, seulement de la brancher sur votre org Okta.
 
-### 3.1 — Ouvrir la collection
+### 📂 3.1 — Ouvrir la collection
 
 En ligne de commande, avec le [CLI Bruno](https://www.usebruno.com/) (`npm install -g @usebruno/cli`) :
 
@@ -218,7 +218,7 @@ bru run oidc/discovery.bru --env uat
 
 Ou dans l'app desktop Bruno (**Open Collection** → dossier `SSO-DEBUG/iam-debug`) si vous préférez l'interface graphique.
 
-### 3.2 — Choisir et remplir l'environnement
+### 🌍 3.2 — Choisir et remplir l'environnement
 
 1. Ouvrez une requête, par exemple `oidc/discovery.bru`
 2. En haut de cet onglet de requête, à côté du bouton **Send**, sélectionnez l'environnement `uat` (ou `ope` selon le contexte)
@@ -236,11 +236,11 @@ Ou dans l'app desktop Bruno (**Open Collection** → dossier `SSO-DEBUG/iam-debu
 
 4. Enregistrez
 
-### 3.3 — Tester le discovery
+### 📡 3.3 — Tester le discovery
 
 Ouvrez `oidc/discovery.bru` → **Send**. Vous devez récupérer le JSON de configuration Okta (`token_endpoint` en `/v1/token`, etc.) — voir Étape 1.1 de la procédure.
 
-### 3.4 — Obtenir un token
+### 🎟 3.4 — Obtenir un token
 
 **Tenant payant** : ouvrez `oidc/client-credentials-token.bru` → **Send**.
 Cette requête est déjà configurée en Basic Auth (`client_id`/`client_secret`
@@ -255,19 +255,19 @@ erreur de config. `oidc/client-credentials-pkjwt.bru` documente le flow
 (documenté dans `setup-okta.md`) pour l'exécution réelle : le bac à sable
 JS de Bruno ne peut pas signer un JWT RS256 nativement.
 
-### 3.5 — Inspecter le token obtenu
+### 🔬 3.5 — Inspecter le token obtenu
 
 Ouvrez `oidc/introspect.bru` → **Send**. Elle réutilise `{{access_token}}` posé à l'étape précédente et affiche le payload décodé dans la console Bruno — correspond aux Étapes 1.3/1.4 de la procédure.
 
-### 3.6 — Récupérer le certificat et les métadonnées de l'IdP
+### 📜 3.6 — Récupérer le certificat et les métadonnées de l'IdP
 
 Ouvrez `saml/idp-metadata.bru` → **Send**. Automatise l'Étape 2.4 (vérifier la signature) : renvoie le XML de métadonnées Okta (certificat de signature, SSO URL, entity ID) sans passer par le téléchargement manuel dans la console Okta. Nécessite `okta_app_id` renseigné dans l'environnement.
 
-### 3.7 — Rejouer une assertion SAML capturée
+### 🔁 3.7 — Rejouer une assertion SAML capturée
 
 Dans `saml/acs-replay.bru` : collez dans la variable d'environnement `saml_response` la valeur base64 capturée avec SAML-tracer (Étape 2.1), renseignez `acs_url`, puis **Send** — utile pour rejouer un cas précis sans repasser par tout le flux navigateur. Le script pre-request décode automatiquement le XML dans la console Bruno (Étape 2.2), à vérifier ensuite manuellement selon l'Étape 2.3.
 
-### 3.8 — Gestion des secrets
+### 🔒 3.8 — Gestion des secrets
 
 Les fichiers `environments/uat.bru`, `environments/ope.bru`, `environments/demo.bru` et `environments/auth0-demo.bru` ne doivent contenir aucune valeur réelle — ni domaine, ni `client_id`, ni `client_secret`. Conservez les placeholders (`votre-org`, `à-remplir-localement...`) ; chaque utilisateur renseigne ses propres identifiants localement, en les marquant **Secret** dans l'éditeur Bruno, sans les enregistrer dans le fichier partagé.
 

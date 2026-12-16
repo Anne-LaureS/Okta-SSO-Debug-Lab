@@ -1,16 +1,16 @@
-# Reproduire le lab — création des apps Okta
+# 🛠 Reproduire le lab — création des apps Okta
 
 Étapes pour recréer, depuis zéro, les apps Okta utilisées par ce lab (tenant
 Okta Developer / Integrator Free Plan). Suivies dans l'ordre, elles mènent à
 un flow OIDC et un flow SAML fonctionnels dès la première tentative.
 
-## Prérequis
+## 📌 Prérequis
 
 - Un compte [Okta Developer](https://developer.okta.com/signup/) (gratuit)
 - Accès à la console admin de ce tenant
 - `openssl` et `python3` installés en local (pour générer la clé RSA)
 
-## 1. Générer la paire de clés RSA (OIDC)
+## 🔑 1. Générer la paire de clés RSA (OIDC)
 
 Dans `iam-debug/oidc/.keys-lab/` :
 
@@ -46,7 +46,7 @@ print(json.dumps({
 Garde le JSON affiché sous la main pour l'étape 3, et retiens le `kid` que
 tu as choisi : c'est cette même valeur qui ira dans `KID=` à l'étape 4.
 
-## 2. Créer l'app OIDC (API Services)
+## 🧩 2. Créer l'app OIDC (API Services)
 
 1. **Okta Admin** → Applications → **Create App Integration**
 2. Sign-in method : **API Services**
@@ -57,7 +57,7 @@ tu as choisi : c'est cette même valeur qui ira dans `KID=` à l'étape 4.
 
 <img src="docs/screenshots/02-client-id.png" alt="Client ID et authentification par clé publique/privée" width="800">
 
-## 3. Configurer l'authentification par clé publique
+## 🔏 3. Configurer l'authentification par clé publique
 
 1. Toujours sur l'app `iam-debug-m2m`, onglet **General** → **Edit** sur
    **Client Credentials**
@@ -71,7 +71,7 @@ tu as choisi : c'est cette même valeur qui ira dans `KID=` à l'étape 4.
 
 <img src="docs/screenshots/04-api-scopes.png" alt="Scope okta.users.read accordé" width="800">
 
-## 4. Obtenir un token
+## 🎟 4. Obtenir un token
 
 ```bash
 cd iam-debug/oidc/.keys-lab
@@ -92,7 +92,7 @@ Authentication Tokens SKU not enabled").
 
 Valider ensuite avec `oidc/discovery.bru` (`bru run oidc/discovery.bru`).
 
-## 5. Créer l'app SAML
+## 📄 5. Créer l'app SAML
 
 1. **Okta Admin** → Applications → **Create App Integration** → choisir
    **SAML 2.0**
@@ -119,7 +119,7 @@ Valider ensuite avec `oidc/discovery.bru` (`bru run oidc/discovery.bru`).
 
 <img src="docs/screenshots/07-saml-configure.png" alt="Paramètres SAML complets (ACS, Audience, Name ID, signature)" width="800">
 
-## 6. Récupérer les métadonnées SAML
+## 📥 6. Récupérer les métadonnées SAML
 
 1. Sur la page de l'app, onglet **Sign On** → lien **View SAML setup
    instructions** (ou **View Setup Instructions**)
@@ -137,7 +137,7 @@ Valider ensuite avec `oidc/discovery.bru` (`bru run oidc/discovery.bru`).
 Valider avec `bru run saml/idp-metadata.bru` — la réponse contient le
 certificat de signature X.509 réel de l'IdP.
 
-## 7. Capturer un vrai SAMLResponse
+## 🎥 7. Capturer un vrai SAMLResponse
 
 1. Installer et ouvrir l'extension **SAML-tracer** dans le navigateur, la
    laisser active
