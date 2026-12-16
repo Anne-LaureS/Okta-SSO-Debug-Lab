@@ -170,7 +170,7 @@ Sur le lab : 4 applications conformes sur 5, dont la connexion à midPoint, l'ou
 deux facteurs), et au bastion d'administration (SAML, deux facteurs), et l'écart volontaire (CRM, Élevé,
 un seul facteur)
 est détecté. Le résultat alimente le
-[dashboard Access Risk](https://anne-laures.github.io/IAM-Governance-Roadmap/).
+[dashboard des KPI du programme](https://anne-laures.github.io/IAM-Governance-Roadmap/kpi.html).
 
 ## 🤖 Identités non humaines
 

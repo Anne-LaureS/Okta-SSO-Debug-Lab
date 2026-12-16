@@ -106,7 +106,7 @@ L'application Lab - CRM, onglet Authentification : la politique associée n'exig
 <img src="../docs/screenshots/11-mfa-controle.png" alt="Exécution de Test-OktaMfaPolicy.ps1 : 5 applications, 4 conformes, CRM non conforme" width="800">
 
 Correction attendue : associer CRM à `Lab - MFA obligatoire`. L'indicateur alimente le
-[dashboard Access Risk](https://anne-laures.github.io/IAM-Governance-Roadmap/), via
+[dashboard des KPI du programme](https://anne-laures.github.io/IAM-Governance-Roadmap/kpi.html), via
 `Get-RiskMetrics.ps1` (IAM-Governance-Roadmap).
 
 ## 🔐 Sécurité
