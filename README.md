@@ -43,7 +43,7 @@ flowchart LR
   S["🔑 SSO des outils d'administration<br/>midPoint, bastion, Wazuh"]:::okta
   A["🔑 API en moindre privilège<br/>applications de service,<br/>clé au coffre, jeton d'une heure"]:::okta
   GOV["🧭 Dashboard<br/>conformité MFA"]:::gov
-  V["✅ La porte d'entrée est diagnostiquée,<br/>renforcée là où c'est sensible,<br/>et administrée sans super-pouvoirs"]:::value
+  V["✅ La porte d'entrée est diagnostiquée,<br/>renforcée là où c'est sensible<br/>et administrée sans super-pouvoirs"]:::value
   R --> D
   R --> M
   REC --> M
