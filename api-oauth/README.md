@@ -56,8 +56,9 @@ privée n'existe en clair qu'en mémoire, le temps de signer, puis elle est effa
 
 <img src="../docs/screenshots/15-api-oauth-application.png" alt="Console Okta, Applications : iam-lab-lecture avec son ID client, à côté des applications du lab" width="314">
 
-Les scripts passent alors d'eux-mêmes par l'application de service. `-UseApiToken` force l'ancien jeton,
-nécessaire seulement aux scripts qui écrivent (`New-OktaLabMfaSetup.ps1`).
+Les scripts passent alors d'eux-mêmes par l'application de service. `-UseApiToken` force un jeton SSWS, nécessaire
+seulement pour relancer la préparation qui crée applications et politiques (`New-OktaLabMfaSetup.ps1`) : jeton créé
+pour l'occasion, révoqué à la fin.
 
 ## ✅ Moindre privilège vérifié
 
@@ -88,4 +89,5 @@ cette clé ne permettrait que de lire le journal, pas l'inventaire des applicati
 La synchronisation des arrivées, mobilités et départs ([IAM-JML-Lifecycle](https://github.com/Anne-LaureS/IAM-JML-Lifecycle))
 a aussi la sienne, `iam-jml-provisioning`, la seule à écrire : utilisateurs et groupes seulement, avec un rôle
 d'administration personnalisé limité aux groupes des départements. Elle ne peut ni supprimer un utilisateur, ni
-réinitialiser un mot de passe ou un facteur MFA. Plus aucun script du portfolio n'utilise de jeton d'API SSWS.
+réinitialiser un mot de passe ou un facteur MFA. Plus aucun script du portfolio n'utilise de jeton d'API SSWS au
+quotidien : seule la préparation du contrôle MFA en demande un, le temps de la relancer.
