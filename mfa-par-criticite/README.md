@@ -26,14 +26,14 @@ Pour chaque application Okta dont le libellé commence par `Lab - ` :
    règle laisse passer avec un facteur, l'application est accessible avec un facteur.
 
 Le résultat donne, pour chaque application : criticité, facteurs exigés, politique, facteurs
-obtenus, statut, et le nom de la règle trop faible le cas échéant.
+obtenus, statut et le nom de la règle trop faible le cas échéant.
 
 ## 📁 Fichiers
 
 ```
 OktaLab.psm1              connexion à l'API : application de service OAuth 2.0 ou jeton SSWS (jamais affiché)
 lab-apps.json             applications du lab déclarées dans Okta et politique appliquée
-New-OktaLabMfaSetup.ps1   crée les applications et les politiques, et les associe (rejouable)
+New-OktaLabMfaSetup.ps1   crée les applications et les politiques et les associe (rejouable)
 Test-OktaMfaPolicy.ps1    contrôle : politique réelle contre la criticité
 sample-data/Okta_Mfa_Compliance.csv   résultat sur l'organisation du lab
 ```

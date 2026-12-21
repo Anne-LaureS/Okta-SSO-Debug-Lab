@@ -1,4 +1,4 @@
-# 🔑 SSO Debug Lab — OIDC & SAML (Okta)
+# 🔑 SSO Debug Lab : OIDC & SAML (Okta)
 
 <p align="center">
 
@@ -82,7 +82,7 @@ flowchart LR
 - Compréhension des protocoles **OIDC** (`client_credentials`, JWT, JWKS) et
   **SAML 2.0** (assertions, bindings Redirect/POST, signature XML)
 - Démarche de debug structurée : à chaque étape, un résultat attendu, une
-  cause probable si ça échoue, une correction — pas juste une suite de
+  cause probable si ça échoue, une correction : pas juste une suite de
   commandes
 - Capacité à automatiser des vérifications manuelles (décodage JWT/SAML,
   appels aux endpoints IdP) dans un outil réutilisable en équipe
@@ -98,7 +98,7 @@ iam-debug/                Collection Bruno
 ├── saml/                 Métadonnées IdP, rejeu d'une assertion capturée
 ├── auth0-demo/           Démo OIDC sur Auth0 (preuve de fonctionnement
                           hors des limites du plan gratuit Okta)
-└── environments/         demo / uat / ope — variables par environnement
+└── environments/         demo / uat / ope : variables par environnement
 mfa-par-criticite/        Contrôle : MFA exigé selon la criticité de l'application
 identites-non-humaines/   Inventaire des jetons d'API et applications de service
 api-oauth/                Application de service OAuth 2.0 des scripts en lecture
@@ -125,7 +125,7 @@ bru run oidc/discovery.bru --env demo \
 ```
 
 Pour le flow `private_key_jwt` (voir `setup-okta.md`), utilisez le script
-dédié plutôt qu'un fichier `.bru` — le bac à sable JS de Bruno ne peut pas
+dédié plutôt qu'un fichier `.bru` : le bac à sable JS de Bruno ne peut pas
 signer un JWT RS256 nativement :
 
 ```bash
@@ -141,7 +141,7 @@ extension VSCode, si installée) pour suivre le détail des requêtes :
 
 1. Ouvrir `iam-debug/` dans Bruno
 2. Sélectionner un environnement, renseigner ses propres identifiants de
-   test (jamais dans le fichier partagé — voir ci-dessous)
+   test (jamais dans le fichier partagé : voir ci-dessous)
 3. Suivre l'ordre des requêtes dans `oidc/` ou `saml/`
 
 ## ✅ Preuve de fonctionnement automatisée
@@ -152,7 +152,7 @@ vrai tenant Okta du lab**, par [ce workflow
 GitHub Actions](.github/workflows/oidc-demo.yml) : obtention d'un token
 signé, vérification que c'est un JWT valide, non expiré, avec le bon
 `client_id` (`cid`) et le bon scope (`okta.users.read`). Le badge en haut
-de ce README reflète l'état du dernier run — ce n'est pas une affirmation,
+de ce README reflète l'état du dernier run : ce n'est pas une affirmation,
 c'est un test qui échoue si le flow casse.
 
 Secrets nécessaires côté GitHub Actions (`Settings → Secrets and
@@ -167,7 +167,7 @@ du fichier `private.pem` généré en local, jamais committé).
 exige l'authentification attendue par sa criticité (deux facteurs si Très élevé ou Élevé). La
 criticité vient d'[IAM-Access-Recertification](https://github.com/Anne-LaureS/IAM-Access-Recertification).
 Sur le lab : 4 applications conformes sur 5, dont la connexion à midPoint, l'outil IGA du lab (OIDC,
-deux facteurs), et au bastion d'administration (SAML, deux facteurs), et l'écart volontaire (CRM, Élevé,
+deux facteurs) et au bastion d'administration (SAML, deux facteurs) et l'écart volontaire (CRM, Élevé,
 un seul facteur)
 est détecté. Le résultat alimente le
 [dashboard des KPI du programme](https://anne-laures.github.io/IAM-Governance-Roadmap/kpi.html).
@@ -178,7 +178,7 @@ est détecté. Le résultat alimente le
 de service OIDC (métadonnées seulement, aucun secret) pour la
 [revue des identités non humaines](https://github.com/Anne-LaureS/IAM-Access-Recertification#-identités-non-humaines)
 d'IAM-Access-Recertification. Sur le lab, elle fait ressortir que l'application de service de la preuve CI,
-bien configurée (clé privée, pas de secret client), n'a pourtant ni propriétaire ni déclaration, et qu'un
+bien configurée (clé privée, pas de secret client), n'a pourtant ni propriétaire ni déclaration et qu'un
 jeton d'API Okta agit avec les droits de super administrateur de la personne qui l'a créé.
 
 ## 🔑 API Okta sans jeton de super administrateur
@@ -193,7 +193,7 @@ le jeton SSWS, lecture des utilisateurs et écriture refusées (403). Le jeton S
 
 Les fichiers d'environnement ne contiennent que des placeholders. Chaque
 utilisateur renseigne ses propres `client_id` / `client_secret` /
-`saml_response` localement, marqués **Secret** dans Bruno — jamais commités.
+`saml_response` localement, marqués **Secret** dans Bruno : jamais commités.
 
 ## 💻 Stack
 

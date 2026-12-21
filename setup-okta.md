@@ -1,4 +1,4 @@
-# 🛠 Reproduire le lab — création des apps Okta
+# 🛠 Reproduire le lab : création des apps Okta
 
 Étapes pour recréer, depuis zéro, les apps Okta utilisées par ce lab (tenant
 Okta Developer / Integrator Free Plan). Suivies dans l'ordre, elles mènent à
@@ -43,7 +43,7 @@ print(json.dumps({
 "
 ```
 
-Garde le JSON affiché sous la main pour l'étape 3, et retiens le `kid` que
+Garde le JSON affiché sous la main pour l'étape 3 et retiens le `kid` que
 tu as choisi : c'est cette même valeur qui ira dans `KID=` à l'étape 4.
 
 ## 🧩 2. Créer l'app OIDC (API Services)
@@ -53,7 +53,7 @@ tu as choisi : c'est cette même valeur qui ira dans `KID=` à l'étape 4.
 3. Nommer l'app (ex: `iam-debug-m2m`) → **Save**
 4. Onglet **General** → noter le **Client ID**
 
-<img src="docs/screenshots/01-create-app-oidc.png" alt="Création de l'app OIDC — Services d'API" width="800">
+<img src="docs/screenshots/01-create-app-oidc.png" alt="Création de l'app OIDC : Services d'API" width="800">
 
 <img src="docs/screenshots/02-client-id.png" alt="Client ID et authentification par clé publique/privée" width="800">
 
@@ -84,7 +84,7 @@ KID=iam-debug-lab-key-1 \
 <img src="docs/screenshots/05-token-response.png" alt="Réponse du script avec un vrai access_token" width="800">
 
 Une réponse avec un `access_token` confirme que le flow `client_credentials`
-via `private_key_jwt` fonctionne — c'est la méthode qui marche sans
+via `private_key_jwt` fonctionne : c'est la méthode qui marche sans
 dépendre d'un SKU payant, contrairement au grant `client_credentials`
 classique contre un Authorization Server custom (`/oauth2/default`), qui
 échoue sur le plan Integrator Free avec `invalid_grant` ("NHI
@@ -106,7 +106,7 @@ Valider ensuite avec `oidc/discovery.bru` (`bru run oidc/discovery.bru`).
    ```
 
    (endpoint public qui accepte n'importe quel POST et en renvoie le
-   contenu — suffisant pour rejouer une assertion sans monter de vrai SP)
+   contenu : suffisant pour rejouer une assertion sans monter de vrai SP)
 4. **Audience URI (SP Entity ID)** :
    ```
    urn:portfolio-lab:sp
@@ -124,7 +124,7 @@ Valider ensuite avec `oidc/discovery.bru` (`bru run oidc/discovery.bru`).
 1. Sur la page de l'app, onglet **Sign On** → lien **View SAML setup
    instructions** (ou **View Setup Instructions**)
 2. Cette page donne l'URL exacte des métadonnées IdP, de la forme
-   `https://<tenant>.okta.com/app/<id>/sso/saml/metadata` — c'est cet
+   `https://<tenant>.okta.com/app/<id>/sso/saml/metadata` : c'est cet
    `<id>` (préfixe `exk`) qu'il faut utiliser, pas l'ID visible dans l'URL
    générale d'administration de l'app (préfixe `0oa`, qui pointe vers
    l'instance d'app et non vers l'endpoint SAML)
@@ -134,7 +134,7 @@ Valider ensuite avec `oidc/discovery.bru` (`bru run oidc/discovery.bru`).
 
 <img src="docs/screenshots/08-saml-setup-instructions.png" alt="URL des métadonnées SAML avec l'App ID (préfixe exk)" width="800">
 
-Valider avec `bru run saml/idp-metadata.bru` — la réponse contient le
+Valider avec `bru run saml/idp-metadata.bru` : la réponse contient le
 certificat de signature X.509 réel de l'IdP.
 
 ## 🎥 7. Capturer un vrai SAMLResponse
