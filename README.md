@@ -167,9 +167,8 @@ du fichier `private.pem` généré en local, jamais committé).
 exige l'authentification attendue par sa criticité (deux facteurs si Très élevé ou Élevé). La
 criticité vient d'[IAM-Access-Recertification](https://github.com/Anne-LaureS/IAM-Access-Recertification).
 Sur le lab : 4 applications conformes sur 5, dont la connexion à midPoint, l'outil IGA du lab (OIDC,
-deux facteurs) et au bastion d'administration (SAML, deux facteurs) et l'écart volontaire (CRM, Élevé,
-un seul facteur)
-est détecté. Le résultat alimente le
+deux facteurs) et au bastion d'administration (SAML, deux facteurs) ; l'écart volontaire (CRM, Élevé,
+un seul facteur) est détecté. Le résultat alimente le
 [dashboard des KPI du programme](https://anne-laures.github.io/IAM-Governance-Roadmap/kpi.html).
 
 ## 🤖 Identités non humaines
@@ -177,9 +176,11 @@ est détecté. Le résultat alimente le
 [`identites-non-humaines/`](identites-non-humaines/README.md) inventorie les jetons d'API et les applications
 de service OIDC (métadonnées seulement, aucun secret) pour la
 [revue des identités non humaines](https://github.com/Anne-LaureS/IAM-Access-Recertification#-identités-non-humaines)
-d'IAM-Access-Recertification. Sur le lab, elle fait ressortir que l'application de service de la preuve CI,
-bien configurée (clé privée, pas de secret client), n'a pourtant ni propriétaire ni déclaration et qu'un
-jeton d'API Okta agit avec les droits de super administrateur de la personne qui l'a créé.
+d'IAM-Access-Recertification. Au premier relevé, elle a fait ressortir que l'application de service de la
+preuve CI, bien configurée (clé privée, pas de secret client), n'avait ni propriétaire ni déclaration et qu'un
+jeton d'API Okta agissait avec les droits de super administrateur de la personne qui l'avait créé. Depuis, le
+jeton est révoqué et remplacé par une application de service : l'inventaire actuel compte **0 jeton d'API** et
+4 applications de service, toutes avec un propriétaire.
 
 ## 🔑 API Okta sans jeton de super administrateur
 
