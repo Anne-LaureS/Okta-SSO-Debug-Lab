@@ -50,7 +50,7 @@ jobs:
           assert "okta.users.read" in payload["scp"], f"missing expected scope: {payload['scp']}"
           assert payload["exp"] > time.time(), "token is already expired"
 
-          print("OK — real Okta access_token, valid, correctly scoped:")
+          print("OK : real Okta access_token, valid, correctly scoped:")
           print(json.dumps(payload, indent=2))
           EOF
 
